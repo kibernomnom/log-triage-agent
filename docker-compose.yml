@@ -1,0 +1,11 @@
+services:
+  triage-agent:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - TRIAGE_LLM_BASE_URL=http://host.docker.internal:8080/v1
+      - TRIAGE_LLM_MODEL=qwen2.5-7b
+      - TRIAGE_LLM_TIMEOUT_SECONDS=180
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
